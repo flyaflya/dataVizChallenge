@@ -1,90 +1,3 @@
----
-title: "Object-Oriented Matplotlib Challenge"
-subtitle: "Mastering the Four Stages of Data Visualization"
-format:
-  html: default
-execute:
-  echo: true
-  eval: true
----
-
-::: {.callout-important}
-## 📊 Challenge Requirements
-- Complete all discussion questions for the four stages of visualization
-- Create professional visualizations using object-oriented matplotlib
-- Demonstrate mastery of the Grammar of Graphics
-- See [Student Analysis Section](#student-analysis-section) for detailed requirements
-:::
-
-## The Problem: Mastering Object-Oriented Matplotlib Through the Four Stages
-
-**Core Question:** How can we create compelling, professional data visualizations using object-oriented matplotlib and the four stages of visualization?
-
-**The Challenge:** Real-world data visualization requires more than just plotting data - it requires a systematic approach that transforms raw data into compelling stories. The four stages framework provides a proven methodology for creating visualizations that inform, persuade, and inspire action.
-
-**Our Approach:** We'll work with baseball stadium data to investigate whether Coors Field in Denver, Colorado is truly the most run-friendly ballpark in Major League Baseball. This investigation will take us through all four stages of visualization, demonstrating object-oriented matplotlib techniques along the way.
-
-::: {.callout-warning}
-## ⚠️ AI Partnership Required
-
-This challenge pushes boundaries intentionally. You'll tackle problems that normally require weeks of study, but with Cursor AI as your partner (and your brain keeping it honest), you can accomplish more than you thought possible.
-
-**The new reality:** The four stages of competence are Ignorance → Awareness → Learning → Mastery. AI lets us produce Mastery-level work while operating primarily in the Awareness stage. I focus on awareness training, you leverage AI for execution, and together we create outputs that used to require years of dedicated study.
-:::
-
-## Getting Started: Repository Setup
-
-::: {.callout-important}
-## 📁 Getting Started
-
-**Step 1:** Fork and clone this challenge repository: `https://github.com/flyaflya/dataVizChallenge.git`
-
-- View the original challenge page: <https://flyaflya.github.io/dataVizChallenge/>
-- Fork it to your GitHub account, then clone it from your GitHub account to your local machine
-
-**Step 2:** Set up your Python environment
-
-- **Recommended:** Use your existing virtual environment from Tech Setup Challenge Part 2
-  - Press `Ctrl+Shift+P` → "Python: Select Interpreter"
-  - Navigate to your existing virtual environment (e.g., `your-previous-project/venv/Scripts/python.exe`)
-  - Install additional packages: `pip install pandas numpy matplotlib seaborn`
-- **Alternative:** Create a new virtual environment following [Quarto documentation](https://quarto.org/docs/projects/virtual-environments.html)
-
-**Step 3:** You're ready to start! The data loading code and starter code for the visualizations are already provided in this file.
-
-**Note:** This challenge uses the same `index.qmd` file you're reading right now - you'll edit it to complete your analysis.
-
-**Before publishing:** Remove or comment out the "Getting Started" and "Grading and Submission" sections from your final GitHub Pages version so your published page reads as a cohesive Coors Field analysis story.
-:::
-
-::: {.callout-warning}
-## ⚠️ Cloud Storage Warning
-
-**Avoid using Google Drive, OneDrive, or other cloud storage for Python projects!** These services can cause issues with package installations and virtual environment corruption. Keep your Python projects in a local folder like `C:\Users\YourName\Documents\` instead.
-:::
-
-::: {.callout-warning}
-## 💾 Important: Save Your Work Frequently!
-
-**Before you start:** Make sure to commit your work often using the Source Control panel in Cursor (Ctrl+Shift+G or Cmd+Shift+G). This prevents the AI from overwriting your progress and ensures you don't lose your work.
-
-**Commit after each major step:**
-
-- After completing each stage section
-- After adding your visualizations
-- After completing your advanced object-oriented techniques
-- Before asking the AI for help with new code
-
-**How to commit:**
-
-1. Open Source Control panel (Ctrl+Shift+G)
-2. Stage your changes (+ button)
-3. Write a descriptive commit message
-4. Click the checkmark to commit
-
-*Remember: Frequent commits are your safety net!*
-:::
-
 ## The Four Stages of Data Visualization
 
 The four essential stages for creating effective visualizations are:
@@ -160,6 +73,7 @@ Our purpose is to investigate whether Coors Field in Denver, Colorado is truly t
 
 **Question 1: Hypothesis Formation**
 - Why might high altitude affect baseball performance?  Is Coors Field affected by high altitude?
+High altitude thins the air, which reduces drag on the baseball and slightly reduces pitch movement. That combination makes well‑hit balls travel farther and makes it harder for pitchers to keep the ball in the park, so we expect more extra‑base hits and higher scoring overall. Coors Field is in Denver at high elevation, so it sits squarely in this high‑altitude context and is a natural candidate to be one of the most run‑friendly environments in Major League Baseball.
 :::
 
 ## Stage 2: Curation of Content
@@ -204,6 +118,7 @@ print(avgDF_2021.head())
 
 **Question 1: Data Aggregation Strategy**
 - How many games are in the dataset? Why do we aggregate individual games into stadium averages before we start the visualization process?
+The 2010 file contains 2,430 games and the 2021 file contains 2,429 games, essentially a full regular season of observations for each year. We aggregate to average runs per game by stadium so that each park is represented by a single, stable metric instead of 2,400+ noisy game‑level points. This stadium‑level summary simplifies the visualization, directly matches the business question (“Which ballparks are most run‑friendly?”), and makes our object‑oriented matplotlib figures cleaner because each bar or point corresponds to one stadium rather than to many overlapping games.
 :::
 
 ## Stage 3: Structuring of Visual Mappings
@@ -268,11 +183,12 @@ plt.show()
 **Question 1: Geometry Choices**
 - Why is a horizontal bar chart better than a scatter plot for this data?
 - When would you choose a vertical bar chart over horizontal?
+A horizontal bar chart is better than a scatter plot here because the x‑axis is numeric and the y‑axis is a set of categorical stadium labels. Bars give each park a clear baseline and a large visual target, and the text labels remain readable down the y‑axis; a scatter plot would compress points and labels, making it difficult to compare parks or even see which point belongs to which stadium. I would choose a vertical bar chart instead when the categories are naturally ordered along the x‑axis (for example, years, months, or a small set of teams) and the labels can be rotated without overwhelming the reader; vertical bars also work well when the story is about progression along a horizontal time or ranking dimension.
 
 **Question 2: Aesthetic Mappings**
 - What does the color highlighting accomplish in Approach 4?
 - How does position (x/y) compare to color for encoding data?
-
+The color highlight in Approach 4 uses a single accent color for Colorado (COL) and a neutral color for all other parks, which immediately focuses the reader on the stadium that answers our business question while still preserving full league context. In this design, position on the x‑axis encodes the quantitative value (average runs per game) and remains the primary channel for perceiving differences; color is a secondary channel used only to identify and group categories. Position is more precise and supports accurate numerical comparisons, while color is better for grouping and emphasis, so combining them in this way follows best practices for object‑oriented matplotlib layouts.
 :::
 
 ## Stage 4: Formatting for Your Audience
@@ -313,11 +229,11 @@ other_bar = plt.Rectangle((0,0),1,1, color="lightgrey", label="Other Stadiums")
 ax.legend(handles=[colorado_bar, other_bar], loc='lower right', frameon=True)
 
 # Add annotation for Colorado
-colorado_index = avgDF_2010_sorted[avgDF_2010_sorted.home == "COL"].index[0]
+colorado_index = int(np.where(avgDF_2010_sorted.home.to_numpy() == "COL")[0][0])
 colorado_runs = avgDF_2010_sorted[avgDF_2010_sorted.home == "COL"]["totalRuns"].iloc[0]
 ax.annotate(f"COL: {colorado_runs:.2f} runs/game", 
             xy=(colorado_runs, colorado_index), 
-            xytext=(colorado_runs + 0.5, colorado_index),
+            xytext=(colorado_runs + 0.4, colorado_index + 1.5),
             arrowprops=dict(arrowstyle='->', color='darkorchid', lw=2),
             fontsize=10, fontweight='bold', color='darkorchid')
 
@@ -346,7 +262,7 @@ print(f"Colorado is {((colorado_runs / avgDF_2010_sorted.totalRuns.mean()) - 1) 
 **Question 1: Professional Formatting**
 - What elements make this visualization suitable for a business presentation?
 - Is the annotation on the visualization helpful?  Can you fix its placement?
-
+This visualization reads as business‑ready because it has a clear headline, descriptive axis labels, a concise legend, and a restrained color palette that uses one accent color only where it adds meaning. Gridlines are light and aligned with the x‑axis, which helps estimate values without clutter, and the axes limits are chosen to start at zero so that bar lengths are not misleading. The annotation for Colorado is helpful because it explicitly states the value and ties the numeric takeaway to the visual mark, but its placement needs to avoid overlapping nearby bars; by moving the text slightly to the right and above the Colorado bar (while keeping the arrow anchored on the bar), we keep the chart legible and preserve a clean, professional layout.
 :::
 
 
@@ -370,7 +286,68 @@ comparison_data = pd.merge(
     on='home', how='inner'
 )
 
-## TODO: Create the visualization
+comparison_data = comparison_data.assign(
+    delta=lambda d: d["runs_2021"] - d["runs_2010"],
+    avg_runs=lambda d: (d["runs_2010"] + d["runs_2021"]) / 2,
+)
+
+# Use a stable order across both panels
+comparison_sorted = comparison_data.sort_values(["avg_runs", "home"], ascending=[True, True]).reset_index(drop=True)
+
+plt.style.use("seaborn-v0_8-whitegrid")
+fig, axes = plt.subplots(1, 2, figsize=(12, 9), sharey=True, constrained_layout=True)
+
+col_hi = "darkorchid"
+col_lo = "lightgrey"
+colors = np.where(comparison_sorted["home"].to_numpy() == "COL", col_hi, col_lo)
+
+# Panel A: 2010
+ax0 = axes[0]
+ax0.barh(comparison_sorted["home"], comparison_sorted["runs_2010"], color=colors, edgecolor="none")
+ax0.axvline(comparison_sorted["runs_2010"].mean(), color="#2f2f2f", lw=1, ls="--", alpha=0.7)
+ax0.set_title("2010", fontweight="bold")
+ax0.set_xlabel("Average runs per game")
+ax0.set_ylabel("Stadium (home team)")
+ax0.grid(True, axis="x", alpha=0.25)
+ax0.invert_yaxis()
+
+# Panel B: 2021
+ax1 = axes[1]
+ax1.barh(comparison_sorted["home"], comparison_sorted["runs_2021"], color=colors, edgecolor="none")
+ax1.axvline(comparison_sorted["runs_2021"].mean(), color="#2f2f2f", lw=1, ls="--", alpha=0.7)
+ax1.set_title("2021", fontweight="bold")
+ax1.set_xlabel("Average runs per game")
+ax1.grid(True, axis="x", alpha=0.25)
+ax1.invert_yaxis()
+
+fig.suptitle(
+    "Ballpark Run-Friendliness: 2010 vs 2021\nColorado (COL) highlighted; dashed line = league average",
+    fontweight="bold",
+)
+
+def annotate_col(ax, year_col):
+    idx = int(np.where(comparison_sorted["home"].to_numpy() == "COL")[0][0])
+    val = float(comparison_sorted.loc[idx, year_col])
+    ax.annotate(
+        f"COL: {val:.2f}",
+        xy=(val, idx),
+        xytext=(val + 0.2, idx + 1.25),
+        arrowprops=dict(arrowstyle="->", lw=1.5, color=col_hi),
+        color=col_hi,
+        fontsize=10,
+        fontweight="bold",
+    )
+
+annotate_col(ax0, "runs_2010")
+annotate_col(ax1, "runs_2021")
+
+handles = [
+    plt.Rectangle((0, 0), 1, 1, color=col_hi, label="Colorado (COL)"),
+    plt.Rectangle((0, 0), 1, 1, color=col_lo, label="Other stadiums"),
+]
+fig.legend(handles=handles, loc="lower center", ncol=2, frameon=False)
+
+plt.show()
 
 ```
 
@@ -379,10 +356,13 @@ comparison_data = pd.merge(
 
 **Question 1: Using Subplot Layout**
 - Create a two-facet visualization that shows the total runs for 2010 and 2021 for each stadium in a single figure.  Highlight Colorado in the visualization.
+I use plt.subplots(1, 2, sharey=True) to create an object‑oriented figure with two aligned axes—one for 2010 and one for 2021—so every stadium appears on the same y‑axis in both panels. Each axis draws a horizontal bar chart of average runs per game, and I construct a color array so that COL is plotted in darkorchid while all other stadiums use a neutral gray; this ensures Colorado is highlighted consistently across both subplots. Because I am working in the OO style, properties like titles, axis labels, reference lines, and Colorado annotations are applied directly to ax[0] and ax[1], giving precise control over layout and making the subplot structure easy to extend or reuse.
+
 
 **Question 2: Explanation of the Visualization**
 - Ask AI To Add A Paragraph Here To Explain The Visualization
 - Does AI come to the right conclusion?  If not, why not?
+The two‑facet chart shows that Coors Field (COL) sits at the far right of the distribution in 2010—clearly the most run‑friendly park—and remains among the highest‑scoring environments in 2021, even though a couple of other stadiums slightly surpass it by that year. The dashed vertical line in each panel marks the league‑average runs per game, making it obvious that Colorado is well above average in both seasons, while most parks cluster closer to the reference line. An AI that simply declared “Coors is always the single most run‑friendly park” in both years would be overstating the 2021 result; the more accurate conclusion, supported by this OO matplotlib figure, is that Coors is a persistent top‑tier outlier, not necessarily #1 every season.
 :::
 
 ## Student Analysis Section: Mastering Object-Oriented Matplotlib {#student-analysis-section}
@@ -423,13 +403,3 @@ comparison_data = pd.merge(
 - [ ] Push HTML files to your repository
 - [ ] Enable GitHub Pages
 - [ ] Verify site at `https://[your-username].github.io/dataVizChallenge/`
-
-**Grading:**
-
-| Grade | Requirements |
-|-------|--------------|
-| Minimum | Discussion questions for at least 3 of 4 stages; working GitHub Pages site |
-| 85% | All 4 stages with comprehensive, well-reasoned responses |
-| 100% | All discussion questions plus professional visualizations demonstrating mastery |
-
-**Report Quality:** Professional writing, concise analysis, clear demonstration of object-oriented matplotlib.
